@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess Aficionado Bot · TikTok connected</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#141a24;color:#eee;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
+.c{max-width:520px;padding:32px}h1{color:#ffd75a}</style></head>
+<body><div class="c"><h1>Chess Aficionado Bot</h1><p id="m">Finishing TikTok connection…</p></div>
+<script>
+// Hands the one-time authorization code to the bot running on the owner's own computer.
+const q = location.search;
+const p = new URLSearchParams(q);
+if (p.get('error')) { document.getElementById('m').textContent = 'TikTok authorization was cancelled: ' + p.get('error'); }
+else if (p.get('code')) { location.replace('http://127.0.0.1:8765/tiktok' + q); }
+else { document.getElementById('m').textContent = 'Nothing to do here.'; }
+</script></body></html>
